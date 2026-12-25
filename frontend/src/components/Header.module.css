@@ -1,0 +1,17 @@
+.box {
+    height: 60px;
+    width: 100%;
+    background-color: rgb(128, 121, 227);
+    padding: 20px 50px;
+    padding-left: 300px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #000;
+    margin-right: 25%;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 22px;
+    color: #fff;
+}
