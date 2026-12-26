@@ -4,9 +4,9 @@ import userModel from "../models/userModel.js";
 
 async function register(req, res) {
   try {
-    const { name, email, password, confirmPassword } = req.body;
+    const { name, email, password } = req.body;
 
-    if (!name || !email || !password || !confirmPassword) {
+    if (!name || !email || !password) {
       return res.status(400).send({
         success: false,
         message: "All fields are required!!!",

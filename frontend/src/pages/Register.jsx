@@ -13,30 +13,44 @@ function Register() {
   const navigate = useNavigate();
 
   function handleChange(e) {
-    const { name, value } = e.target;
-    setData({ ...data, [name]: value });
+    const temp = { ...data };
+    const key = e.target.name;
+    temp[key] = e.target.value;
+    setData(temp);
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    // try {
-    //   await api.post("/register", data);
-    //   alert("User Registered Successfully...");
-    //   setData({
-    //     name: "",
-    //     email: "",
-    //     password: "",
-    //     confirmPassword: "",
-    //   });
-    //   navigate("/login");
-    // } catch (err) {
-    //   console.log("ERROR: ", err.message);
-    // }
-    const response = await api.post("/register");
-    if (response.success) {
-      alert("rrrrrr");
-    } else {
-      alert(response.message);
+    try {
+      if (data.password !== data.confirmPassword) {
+        alert("Confirm Password not matched!!!");
+        setData({
+          name: "",
+          email: "",
+          password: "",
+          confirmPassword: "",
+        });
+        return;
+      }
+      const response = await api.post("/register", data);
+      console.log(response);
+
+      alert("User Registered Successfully...");
+      setData({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      });
+      navigate("/login");
+    } catch (err) {
+      alert(err.response.data.message);
+      setData({
+        name: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      });
     }
   }
 
