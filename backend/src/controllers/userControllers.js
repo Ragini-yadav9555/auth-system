@@ -69,6 +69,7 @@ async function login(req, res) {
     }
 
     const jwtPayload = {
+      id: user._id,
       name: user.name,
       email: user.email,
     };
@@ -137,4 +138,41 @@ async function getUser(req, res) {
     });
   }
 }
-export { register, login, logout, getUser };
+
+async function updatePassword(req, res) {
+  try {
+    const { oldPassword, newPassword } = req.body;
+    const user = await userModel.findById(req.user.id);
+
+    if (!user) {
+      return res.status(404).send({
+        success: false,
+        message: "User Not Found!!!",
+      });
+    }
+
+    const comparePassword = await bcrypt.compare(oldPassword, user.password);
+
+    if (!comparePassword) {
+      return res.status(400).send({
+        success: false,
+        message: "Password not matched!!!",
+      });
+    }
+
+    const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedNewPassword;
+    await user.save();
+
+    return res.send({
+      success: true,
+      message: "Password Updated Successfully...",
+    });
+  } catch (err) {
+    return res.status(500).send({
+      success: false,
+      message: err.message,
+    });
+  }
+}
+export { register, login, logout, getUser, updatePassword };
