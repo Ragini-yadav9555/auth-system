@@ -6,6 +6,7 @@ import {
   logout,
   getUser,
   updatePassword,
+  getMe,
 } from "../controllers/userControllers.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 
@@ -16,5 +17,6 @@ router.post("/login", login);
 router.post("/logout", logout);
 router.get("/user/:id", authMiddleware, getUser);
 router.put("/update-password", authMiddleware, updatePassword);
+router.get("/me", authMiddleware, getMe);
 
 export default router;

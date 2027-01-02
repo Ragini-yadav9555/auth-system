@@ -18,7 +18,7 @@ async function register(req, res) {
     if (userData) {
       return res.status(400).send({
         success: false,
-        message: "User Already Exist!!!",
+        message: "Email already registered!!!",
       });
     }
 
@@ -139,6 +139,21 @@ async function getUser(req, res) {
   }
 }
 
+async function getMe(req, res) {
+  try {
+    return res.send({
+      success: true,
+      message: "User Data Fetch Successfully...",
+      data: req.user,
+    });
+  } catch (err) {
+    return res.status(500).send({
+      success: false,
+      message: err.message,
+    });
+  }
+}
+
 async function updatePassword(req, res) {
   try {
     const { oldPassword, newPassword } = req.body;
@@ -175,4 +190,4 @@ async function updatePassword(req, res) {
     });
   }
 }
-export { register, login, logout, getUser, updatePassword };
+export { register, login, logout, getUser, getMe, updatePassword };

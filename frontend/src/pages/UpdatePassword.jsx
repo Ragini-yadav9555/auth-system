@@ -20,12 +20,19 @@ function UpdatePassword() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (data.newPassword !== data.confirmPassword) {
+      alert("Confirm Password not matched!!!");
+      setData({
+        oldPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
+      return;
+    }
     try {
       const response = await api.put("/update-password", data);
       console.log(response);
       alert("Password Updated Successfully...");
-      await api.post("/logout");
-      navigate("/login");
     } catch (err) {
       alert(err.response.data.message);
     }
@@ -42,6 +49,7 @@ function UpdatePassword() {
             name="oldPassword"
             value={data.oldPassword}
             onChange={handleChange}
+            required
           />
           <input
             className={styles.inp}
@@ -50,6 +58,7 @@ function UpdatePassword() {
             name="newPassword"
             value={data.newPassword}
             onChange={handleChange}
+            required
           />
           <input
             className={styles.inp}
@@ -58,6 +67,7 @@ function UpdatePassword() {
             name="confirmPassword"
             value={data.confirmPassword}
             onChange={handleChange}
+            required
           />
           <button type="submit" className={styles.loginBtn}>
             Update Password

@@ -21,6 +21,7 @@ function Register() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+
     try {
       if (data.password !== data.confirmPassword) {
         alert("Confirm Password not matched!!!");
@@ -32,6 +33,8 @@ function Register() {
         });
         return;
       }
+      console.log("A");
+
       const response = await api.post("/register", data);
       console.log(response);
 
@@ -44,13 +47,7 @@ function Register() {
       });
       navigate("/login");
     } catch (err) {
-      alert(err.response.data.message);
-      setData({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-      });
+      alert(err.response?.data?.message || "Something went wrong");
     }
   }
 
@@ -66,6 +63,7 @@ function Register() {
             name="name"
             value={data.name}
             onChange={handleChange}
+            required
           />
           <input
             className={styles.inp}
@@ -74,6 +72,7 @@ function Register() {
             name="email"
             value={data.email}
             onChange={handleChange}
+            required
           />
           <input
             className={styles.inp}
@@ -82,6 +81,7 @@ function Register() {
             name="password"
             value={data.password}
             onChange={handleChange}
+            required
           />
           <input
             className={styles.inp}
@@ -90,6 +90,7 @@ function Register() {
             name="confirmPassword"
             value={data.confirmPassword}
             onChange={handleChange}
+            required
           />
           <button type="submit" className={styles.registerBtn}>
             Register

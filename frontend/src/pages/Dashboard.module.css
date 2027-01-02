@@ -1,18 +1,33 @@
 .box {
-    height: 80px;
-    width: 100%;
-    background-color: rgb(128, 121, 227);
-    padding: 20px 10px;
-    padding-left: 300px;
-    margin-top: 50px;
+  height: 80px;
+  width: 100%;
+  background-color: rgb(128, 121, 227);
+  padding: 20px 10px;
+  padding-left: 300px;
+  margin-top: 0px;
 }
 
 .nav a {
-    text-decoration: none;
-    color: #000;
-    margin-right: 20%;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 22px;
-    color: #fff;
+  text-decoration: none;
+  color: #000;
+  margin-right: 20%;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 22px;
+  color: #fff;
+}
+
+.logBtn {
+  background-color: rgb(221, 80, 80);
+  border: none;
+  outline: none;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.h1 {
+  color: rgb(128, 121, 227);
+  text-align: center;
+  margin-top: 10px;
+  font-size: 50px;
 }

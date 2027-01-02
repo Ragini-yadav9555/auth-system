@@ -2,7 +2,9 @@ import { useState } from "react";
 import styles from "./Login.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/Api";
+import { useUser } from "../context/UserContext";
 function Login() {
+  const { login } = useUser();
   const [data, setData] = useState({
     email: "",
     password: "",
@@ -20,16 +22,20 @@ function Login() {
   async function handleSubmit(e) {
     e.preventDefault();
     try {
-      const response = await api.post("/login", data);
-      console.log(response);
-      alert("User Login Successfully...");
+      const response = await login(data);
+      if (response.success) {
+        // setUser(response.data.data);
+        alert("User Login Successfully...");
+      } else {
+        alert(response.message);
+      }
       setData({
         email: "",
         password: "",
       });
       navigate("/dashboard");
     } catch (err) {
-      alert(err.response.data.message);
+      alert(err.response?.data?.message || "Something went wrong");
       setData({
         email: "",
         password: "",
@@ -40,7 +46,7 @@ function Login() {
   return (
     <>
       <div className={styles.outer}>
-        <form action="" onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
           <h1 className={styles.h1}>Login</h1>
           <input
             className={styles.inp}
@@ -49,6 +55,7 @@ function Login() {
             name="email"
             value={data.email}
             onChange={handleChange}
+            required
           />
           <input
             className={styles.inp}
@@ -57,6 +64,7 @@ function Login() {
             name="password"
             value={data.password}
             onChange={handleChange}
+            required
           />
 
           <button type="submit" className={styles.loginBtn}>
